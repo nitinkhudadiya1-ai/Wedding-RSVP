@@ -313,68 +313,41 @@ document.getElementById("rsvp-form").addEventListener("submit", async function (
     btn.innerHTML = "Sending...";
     btn.disabled = true;
 
-   const data = {
-
-name: document.getElementById("rsvp-name").value.trim(),
-
-mobile: document.getElementById("rsvp-mobile").value.trim(),
-
-guests: document.getElementById("rsvp-guests").value,
-
-events: document.getElementById("rsvp-attending").value,
-
-message: document.getElementById("rsvp-message").value.trim()
-
-};
+    const data = {
+        name: document.getElementById("rsvp-name").value.trim(),
+        mobile: document.getElementById("rsvp-mobile").value.trim(),
+        guests: document.getElementById("rsvp-guests").value,
+        events: document.getElementById("rsvp-attending").value,
+        message: document.getElementById("rsvp-message").value.trim()
+    };
 
     try {
 
-  try {
-    const response = await fetch(WEB_APP_URL, {
-        method: "POST",
-        body: JSON.stringify(data),
-        headers: {
-            "Content-Type": "text/plain"
-        }
-    });
+        const response = await fetch(WEB_APP_URL, {
+            method: "POST",
+            body: JSON.stringify(data),
+            headers: {
+                "Content-Type": "text/plain"
+            }
+        });
 
-    console.log("Status:", response.status);
+        const result = await response.json();
 
-    const text = await response.text();
-    console.log("Response:", text);
-
-    const result = JSON.parse(text);
-
-    if (result.success) {
-        btn.innerHTML = "✓ RSVP Confirmed";
-        btn.classList.add("success");
-        this.reset();
-    } else {
-        alert(result.error);
-    }
-
-} catch (err) {
-    console.error(err);
-    alert(err.message);
-}
-
-        if (result.status === "success") {
+        if (result.success) {
 
             btn.innerHTML = "✓ RSVP Confirmed";
             btn.classList.add("success");
-
             this.reset();
 
         } else {
 
-            alert("Submission Failed");
+            alert(result.error || "Submission Failed");
 
         }
 
     } catch (err) {
 
         console.error(err);
-
         alert("Connection Error");
 
     }
@@ -382,12 +355,10 @@ message: document.getElementById("rsvp-message").value.trim()
     setTimeout(() => {
 
         btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send RSVP';
-
         btn.disabled = false;
-
         btn.classList.remove("success");
 
-    },3000);
+    }, 3000);
 
 });
 
