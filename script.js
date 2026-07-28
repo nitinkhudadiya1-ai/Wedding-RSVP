@@ -329,16 +329,34 @@ message: document.getElementById("rsvp-message").value.trim()
 
     try {
 
+  try {
     const response = await fetch(WEB_APP_URL, {
-    method: "POST",
-    redirect: "follow",
-    headers: {
-        "Content-Type": "text/plain;charset=utf-8"
-    },
-    body: JSON.stringify(data)
-});
+        method: "POST",
+        body: JSON.stringify(data),
+        headers: {
+            "Content-Type": "text/plain"
+        }
+    });
 
-const result = JSON.parse(await response.text());
+    console.log("Status:", response.status);
+
+    const text = await response.text();
+    console.log("Response:", text);
+
+    const result = JSON.parse(text);
+
+    if (result.success) {
+        btn.innerHTML = "✓ RSVP Confirmed";
+        btn.classList.add("success");
+        this.reset();
+    } else {
+        alert(result.error);
+    }
+
+} catch (err) {
+    console.error(err);
+    alert(err.message);
+}
 
         if (result.status === "success") {
 
